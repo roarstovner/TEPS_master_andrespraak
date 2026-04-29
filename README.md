@@ -44,15 +44,34 @@ Current snapshot: 170 hits (80 andrespråk, 123 flerspråklighet, with overlap).
 shiny::runApp("app")
 ```
 
-## Deploy to shinyapps.io
+## Live app
 
-The `app/` directory is self-contained (it bundles its own
-`data/masters_hits.RDS`).
+https://roarstovner.github.io/TEPS_master_andrespraak/
+
+Served via GitHub Pages from the `gh-pages` branch. The app runs entirely in
+the visitor's browser (WebR / shinylive) — no R server. First load is ~30 MB
+and cached afterwards.
+
+## Redeploying
+
+The `gh-pages` branch contains the contents of `site/`, which is generated
+from `app/` by `shinylive::export()`. To update the live app after editing
+`app/app.R` or rebuilding the data:
 
 ```r
-rsconnect::deployApp("app", appName = "teps-andresprak")
+shinylive::export("app", "site")
 ```
 
-After deploy, the URL will be of the form
-`https://<account>.shinyapps.io/teps-andresprak/`. The app's "Download
-filtered (.csv)" button serves the currently-filtered subset.
+```bash
+WORK=$(mktemp -d)
+git worktree add --detach "$WORK"
+( cd "$WORK"
+  git checkout gh-pages
+  find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+  cp -a "$OLDPWD/site/." .
+  touch .nojekyll
+  git add -A
+  git commit -m "Deploy shinylive site"
+  git push origin gh-pages )
+git worktree remove "$WORK"
+```
