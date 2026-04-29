@@ -1,0 +1,16 @@
+# Raw upstream dump — copyright unclear, do not commit
+data/masters.RDS
+
+# Generated static site — produced by shinylive::export("app","site"); rebuild instead of tracking
+site/
+
+# rsconnect deploy metadata (left over from shinyapps.io attempt; not used now)
+app/rsconnect/
+rsconnect/
+
+# R session
+.Rhistory
+.Rproj.user/
+.RData
+.Ruserdata
+*.Rproj
